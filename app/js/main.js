@@ -117,6 +117,8 @@ $('comb').onclick = e => { if (!S.res || S.live || !comb) return; const h = comb
 addEventListener('resize', layout); new ResizeObserver(() => { if (S.res) strip(); }).observe($('strip'));
 document.addEventListener('visibilitychange', () => { if (document.hidden && player.playing) { player.stop(); tick(); } });
 
+if ('serviceWorker' in navigator && !new URLSearchParams(location.search).has('nosw')) addEventListener('load', () => navigator.serviceWorker.register(new URL('../../sw.js', import.meta.url)).catch(() => { }));
+
 /* ---------- start ---------- */
 (async () => {
   worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' }); worker.onmessage = onmessage; worker.onerror = () => { busy(null); say('The model did not load', 'Check the connection and reload the page.'); };

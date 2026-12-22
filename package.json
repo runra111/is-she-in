@@ -1,0 +1,2 @@
+{ "name": "is-she-in", "version": "1.0.0", "private": true, "type": "module", "license": "MIT",
+  "scripts": { "start": "node serve.mjs 8106", "test": "node --test tests/unit.mjs", "smoke": "python tests/smoke.py" } }

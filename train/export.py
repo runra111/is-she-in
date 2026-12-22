@@ -12,4 +12,4 @@ put('d1', *fold(n.d1, n.n1), kind='conv1d'); put('d2', *fold(n.d2, n.n2), kind='
 np.concatenate(blob).tofile('app/model/piping.bin'); json.dump(dict(format='int16 weights, batch-norm folded', layers=L), open('app/model/piping.json', 'w'))
 x = load('data/commons/QueenBeePiping2017.wav')[:SR * 10]; x = np.r_[x, np.zeros(max(0, SR * 10 + 352 - len(x)), np.float32)]; S = spec(x)[:T]; X = norm(S).astype(np.float32)
 with torch.no_grad(): y = torch.sigmoid(n(torch.from_numpy(X)[None, None]))[0].numpy()
-json.dump(dict(pcm=[int(v) for v in np.round(x[:8000] * 32768)], spec=np.round(spec(x[:8000]), 3).tolist(), probs=np.round(y, 4).tolist()), open('tests/parity.json', 'w')); print('params', off, 'kB', off * 2 // 1024, 'max toot, quack', y.max(0))
+np.round(x * 32768).clip(-32768, 32767).astype('<i2').tofile('tests/toot.i16'); json.dump(dict(spec=np.round(spec(x[:8000]), 3).tolist(), probs=np.round(y, 4).tolist()), open('tests/parity.json', 'w')); print('params', off, 'kB', off * 2 // 1024, 'max toot, quack', y.max(0))

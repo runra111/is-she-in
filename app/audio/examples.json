@@ -2,8 +2,36 @@
  {
   "id": "toot",
   "file": "toot-allan-2017.flac",
-  "name": "Young queen tooting, 2017",
-  "credit": "Example: <a href=\"https://commons.wikimedia.org/wiki/File:QueenBeePiping2017.wav\">Gerard Allan, Wikimedia Commons</a>, CC BY-SA 4.0",
+  "name": "Young queen tooting",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:QueenBeePiping2017.wav\">Gerard Allan, Wikimedia Commons</a>, CC BY-SA 4.0",
   "ref": true
+ },
+ {
+  "id": "queen",
+  "file": "nuhive-1-queen.flac",
+  "name": "Hive with a queen, no calls",
+  "credit": "<a href=\"https://zenodo.org/records/1321278\">NU-Hive, Zenodo 1321278</a>, CC BY 4.0",
+  "ref": true
+ },
+ {
+  "id": "noqueen",
+  "file": "nuhive-1-no-queen.flac",
+  "name": "The same hive without a queen",
+  "credit": "<a href=\"https://zenodo.org/records/1321278\">NU-Hive, Zenodo 1321278</a>, CC BY 4.0",
+  "ref": true
+ },
+ {
+  "id": "quack",
+  "file": "quack-synthetic.flac",
+  "name": "Quacking, imitated by a computer",
+  "credit": "Made by us from the published pitch and rhythm. We found no real one with an open licence.",
+  "ref": true
+ },
+ {
+  "id": "speech",
+  "file": "speech.flac",
+  "name": "A person talking, no hive",
+  "credit": "<a href=\"https://www.openslr.org/31/\">LibriSpeech</a>, CC BY 4.0",
+  "ref": false
  }
 ]

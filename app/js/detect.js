@@ -62,4 +62,9 @@ export function profile(S) {
   for (let b = 0; b < NB; b++) { out[b] = m[b] - avg; out[NB + b] = Math.sqrt(Math.max(0, v[b] / nf - m[b] * m[b])); }
   return out;
 }
-export function hiveLike(S, gate) { const f = profile(S); let z = gate.bias; for (let i = 0; i < f.length; i++) z += (f[i] - gate.mean[i]) / gate.sd[i] * gate.w[i]; return 1 / (1 + Math.exp(-z)); }
+/** 0..1, the middle value over 20 s pieces, so one gust does not decide */
+export function hiveLike(S, gate) {
+  const n = 1000 * NB, k = Math.max(1, Math.floor(S.length / n)), out = [];
+  for (let i = 0; i < k; i++) { const f = profile(k === 1 ? S : S.subarray(i * n, i * n + n)); let z = gate.bias; for (let j = 0; j < f.length; j++) z += (f[j] - gate.mean[j]) / gate.sd[j] * gate.w[j]; out.push(z); }
+  out.sort((a, b) => a - b); return 1 / (1 + Math.exp(-out[k >> 1]));
+}
