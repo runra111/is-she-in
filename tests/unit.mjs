@@ -27,5 +27,5 @@ test('hiding part of the picture reports a fall for every patch', () => { const 
 test('the wording never claims a missing queen', () => {
   const base = { dur: 120, hive: 1, health: { rms: -30, clip: 0 }, found: [] }, t = { kind: 'toot' }, q = { kind: 'quack' }, w = o => words({ ...base, ...o }, cfg);
   assert.equal(w({}).code, 'none'); assert.equal(w({}).h, 'Cannot tell'); assert.equal(w({ found: [t] }).code, 'toot'); assert.equal(w({ found: [q] }).code, 'quack'); assert.equal(w({ found: [t, q] }).code, 'both'); assert.equal(w({ hive: 0 }).code, 'odd'); assert.equal(w({ health: { rms: -90, clip: 0 } }).code, 'silent'); assert.equal(w({ health: { rms: -10, clip: .2 } }).code, 'clip');
-  assert.match(w({ found: [t], hive: 0 }).p, /listen to the calls yourself/); for (const c of ['none', 'odd', 'silent', 'clip', 'toot', 'quack', 'both']) assert.match(steps(c), /https:/);
+  assert.equal(w({ found: [t], hive: 0 }).code, 'maybe'); for (const c of ['none', 'odd', 'silent', 'clip', 'toot', 'quack', 'both']) assert.match(steps(c), /https:/);
 });

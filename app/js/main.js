@@ -59,24 +59,35 @@ async function analyse(buffer, meta) {
   const id = ++S.id; player.stop(); S.why = null; busy('Reading the recording', 0); const pcm = await to8k(buffer); if (id !== S.id) return; S.pending = { buffer, meta, health: health(buffer), dur: Math.min(buffer.duration, pcm.length / SR) }; worker.postMessage({ type: 'analyse', id, pcm }, [pcm.buffer]);
 }
 function show(R) {
-  S.res = R; S.page = -1; S.why = null; player.load(R.buffer); player.gain = Math.min(12, Math.max(1, 10 ** ((-24 - R.health.rms) / 20))); $('seek').max = R.dur; busy(null); $('source').innerHTML = R.meta.credit || '';
-  const v = words(R, S.cfg); R.verdict = v; say(v.h, v.p); document.body.dataset.verdict = v.code; $('steps').innerHTML = steps(v.code); list(R); $('why').innerHTML = R.found.length ? '' : `<p>${v.why}</p>`;
+  S.res = R; S.page = -1; S.why = null; S.sel = null; player.load(R.buffer); player.gain = Math.min(12, Math.max(1, 10 ** ((-24 - R.health.rms) / 20))); $('seek').max = R.dur; busy(null); $('source').innerHTML = `<span>${R.meta.credit || ''}</span>`;
+  const v = words(R, S.cfg); R.verdict = v; say(v.h, v.p); document.body.dataset.verdict = v.code; $('steps').innerHTML = steps(v.code); list(R); $('why').innerHTML = R.found.length ? `<canvas id="close" role="img" aria-label="Close-up of the call: time from left to right, pitch from bottom to top"></canvas><div id="whytext" aria-live="polite"></div>` : `<p>${v.why}</p>`;
   if (R.found.length) { player.pos = Math.max(0, Math.floor(R.found[0].from / (S.cols * COL)) * S.cols * COL); }
-  tick(); strip();
+  tick(); strip(); if (R.found.length) closeup(strongest());
 }
 function list(R) {
   const name = { toot: 'Toot', quack: 'Quack' };
   $('list').innerHTML = R.found.length ? R.found.slice(0, 40).map((e, i) => `<div class="call"><button type="button" data-i="${i}" aria-label="Play ${name[e.kind]} at ${fmt(e.from)}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></button><strong>${name[e.kind]}</strong><p><span class="t">${fmt(e.from)} to ${fmt(e.to)}</span>${e.hz ? `, about ${e.hz} Hz` : ''}. ${S.cfg.rarity(e.score)}</p></div>`).join('') + (R.found.length > 40 ? `<p>${R.found.length - 40} more calls are marked on the timeline.</p>` : '') + `<button id="whybtn" class="plain" type="button" style="margin-top:22px">Show which cells decided it</button>` : `<p style="font-size:22px">${R.verdict.list}</p>`;
 }
-$('list').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'whybtn') return why(); const c = S.res.found[+b.dataset.i]; S.sel = c; play(Math.max(0, c.from - .3), c.to + .4); if (innerWidth < 900) $('comb').scrollIntoView({ block: 'center' }); });
+$('list').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'whybtn') return why(); const c = S.res.found[+b.dataset.i]; S.sel = c; if (S.why && S.why.call !== c) why(); closeup(c); play(Math.max(0, c.from - .3), c.to + .4); if (innerWidth < 900) $('comb').scrollIntoView({ block: 'center' }); });
+/** a flat close-up of one call with real axes; outlined patches are the ones the answer rests on */
+function closeup(call) {
+  const c = $('close'), R = S.res; if (!c || !R) return; const w = c.clientWidth, h = c.clientHeight, d = Math.min(devicePixelRatio, 2), nf = R.S.length / NB; if (!w) return; c.width = w * d; c.height = h * d; const g = c.getContext('2d'); g.scale(d, d);
+  const mid = (call.from + call.to) / 2, len = Math.min(9.6, Math.max(4, call.to - call.from + 1.6)), t0 = Math.max(0, Math.min(R.dur - len, mid - len / 2)), L = 68, B = 26, pw = w - L, ph = h - B, c0 = Math.max(0, Math.min(Math.max(0, nf - T), Math.round(mid * SR / HOP - T / 2))), X = norm(R.S, c0), n = Math.round(len * SR / HOP), im = new ImageData(n, NB);
+  for (let i = 0; i < n; i++) for (let b = 0; b < NB; b++) { const f = Math.round(t0 * SR / HOP) + i - c0, v = f >= 0 && f < T && f + c0 < nf ? Math.max(0, Math.min(1, X[f * NB + b] / 2.4)) : 0, o = ((NB - 1 - b) * n + i) * 4; im.data[o] = 233 - 143 * v; im.data[o + 1] = 207 - 180 * v; im.data[o + 2] = 147 - 139 * v; im.data[o + 3] = 255; }
+  const k = document.createElement('canvas'); k.width = n; k.height = NB; k.getContext('2d').putImageData(im, 0, 0); g.drawImage(k, L, 0, pw, ph);
+  const lo = bandHz(0), hi = bandHz(NB - 1), y = f => ph - (f - lo) / (hi - lo) * ph, x = t => L + (t - t0) / len * pw; g.fillStyle = '#12261f'; g.font = '15px "Familjen Grotesk", sans-serif'; g.textAlign = 'right'; g.textBaseline = 'middle';
+  for (const f of [500, 1000, 1500, 2000, 2500]) { g.fillText(`${f} Hz`, L - 6, y(f)); } g.textAlign = 'center'; g.textBaseline = 'alphabetic'; for (let t = Math.ceil(t0); t < t0 + len - .3; t += 2) if (x(t) > L + 14) g.fillText(fmt(t), x(t), h - 6);
+  const box = S.why?.call === call ? S.why : null; if (!box) return; g.strokeStyle = '#fcfbf6'; for (const q of box.cells) { const v = q.drop / box.max; if (v < .15) continue; g.lineWidth = 1 + v * 3; g.strokeRect(x(q.from) + 1, y(q.hi + 21) + 1, x(q.to) - x(q.from) - 2, y(q.lo - 21) - y(q.hi + 21) - 2); }
+}
+const strongest = () => S.sel && S.res.found.includes(S.sel) ? S.sel : S.res.found.reduce((a, b) => b.score > a.score ? b : a);
 function why() {
-  if (S.why) { S.why = null; $('whybtn').textContent = 'Show which cells decided it'; $('whybtn').setAttribute('aria-pressed', false); $('why').innerHTML = ''; S.page = -1; paint(); return; }
-  const call = S.sel || S.res.found.reduce((a, b) => b.score > a.score ? b : a); S.why = { call, cells: [], max: 1 }; $('whybtn').setAttribute('aria-pressed', true); $('whybtn').textContent = 'Show the whole call again'; $('why').innerHTML = '<p>Hiding one patch of sound at a time and asking the model again…</p>'; player.stop(); player.pos = call.from; tick(); worker.postMessage({ type: 'why', id: S.id, call });
+  if (S.why) { S.why = null; $('whybtn').textContent = 'Show which cells decided it'; $('whybtn').setAttribute('aria-pressed', false); $('whytext').innerHTML = ''; S.page = -1; paint(); closeup(strongest()); return; }
+  const call = strongest(); S.why = { call, cells: [], max: 1 }; $('whybtn').setAttribute('aria-pressed', true); $('whybtn').textContent = 'Show the whole call again'; $('whytext').innerHTML = '<p>Hiding one patch of sound at a time and asking the model again…</p>'; player.stop(); player.pos = call.from; tick(); worker.postMessage({ type: 'why', id: S.id, call });
 }
 function whyDone() {
   const w = S.why, by = {}; let tot = 0; for (const c of w.cells) { const d = Math.max(0, c.drop); (by[c.band] ||= { lo: c.lo, hi: c.hi, d: 0 }).d += d; tot += d; }
   const top = Object.values(by).sort((a, b) => b.d - a.d).slice(0, 3).sort((a, b) => a.lo - b.lo), share = top.reduce((a, b) => a + b.d, 0) / (tot || 1);
-  $('why').innerHTML = `<p>The capped cells are the ones the answer for this ${w.call.kind} rests on: each patch was hidden in turn, and the score fell most without these.</p><p>${Math.round(share * 100)}% of that evidence lies in three bands: ${top.map(b => `${Math.round(b.lo / 10) * 10} to ${Math.round(b.hi / 10) * 10} Hz`).join(', ')}.</p>`;
+  $('whytext').innerHTML = `<p>The outlined patches are the ones the answer for this ${w.call.kind} rests on. Each patch was hidden in turn, and the score fell most without these.</p><p>${Math.round(share * 100)}% of that evidence lies in three bands: ${top.map(b => `${Math.round(b.lo / 10) * 10} to ${Math.round(b.hi / 10) * 10} Hz`).join(', ')}.</p>`;
 }
 function onmessage({ data: d }) {
   if (d.type === 'ready') { S.cfg = d.cfg; S.cfg.rarity = rarity; S.ready?.(); return; }
@@ -85,7 +96,7 @@ function onmessage({ data: d }) {
   if (d.id !== S.id) return;
   if (d.type === 'progress') busy('Listening for calls', d.p);
   if (d.type === 'result') show({ ...S.pending, S: d.S, P: d.P, found: d.found.filter(e => e.from < S.pending.dur).map(e => ({ ...e, to: Math.min(e.to, S.pending.dur) })), hive: d.hive });
-  if (d.type === 'why' && S.why) { S.why.cells.push(...d.cells); S.why.max = Math.max(.05, ...S.why.cells.map(c => c.drop)); S.page = -1; paint(); if (d.done === 1) whyDone(); }
+  if (d.type === 'why' && S.why) { S.why.cells.push(...d.cells); S.why.max = Math.max(.05, ...S.why.cells.map(c => c.drop)); S.page = -1; paint(); closeup(S.why.call); if (d.done === 1) whyDone(); }
 }
 function rarity(s) { const r = S.cfg.false_per_hour.filter(x => s >= x[0]).at(-1); if (!r) return ''; return r[1] === 0 ? `Nothing in ${S.cfg.test_hours} hours of hive sound without known calls scored this high.` : `Ordinary hive sound scores this high about ${r[1]} times an hour.`; }
 
@@ -114,7 +125,7 @@ $('play').onclick = () => { if (!S.res) return; if (player.playing) { player.sto
 $('seek').oninput = e => { const p = player.playing; player.stop(); player.pos = +e.target.value; if (p) play(); else tick(); };
 $('cut').onchange = e => { player.cut = e.target.checked; if (player.playing) play(player.time); };
 $('comb').onclick = e => { if (!S.res || S.live || !comb) return; const h = comb.pick(e); if (!h) return; const t = Math.min(S.res.dur - .05, Math.max(0, (S.page * S.cols + h.col) * COL)); play(t); };
-addEventListener('resize', layout); new ResizeObserver(() => { if (S.res) strip(); }).observe($('strip'));
+addEventListener('resize', layout); new ResizeObserver(() => { if (S.res) { strip(); if (S.res.found.length) closeup(strongest()); } }).observe($('strip'));
 document.addEventListener('visibilitychange', () => { if (document.hidden && player.playing) { player.stop(); tick(); } });
 
 if ('serviceWorker' in navigator && !new URLSearchParams(location.search).has('nosw')) addEventListener('load', () => navigator.serviceWorker.register(new URL('../../sw.js', import.meta.url)).catch(() => { }));
