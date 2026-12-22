@@ -1,5 +1,5 @@
 node_modules/
-data/
+/data/
 .venv/
 submission/video.mp4
 submission/*.webm

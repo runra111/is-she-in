@@ -56,13 +56,22 @@ with open(T + 'list.txt', 'w') as f:
     ts = [t - Z for t, _ in frames]; s = max(0, max([i for i, t in enumerate(ts) if t <= 0] or [0]))
     for i in range(s, len(ts)): a = max(0, ts[i]); z = ts[i + 1] if i + 1 < len(ts) else end; f.write(f"file 'f/{i:05d}.jpg'\nduration {max(.001, z - a):.4f}\n")
     f.write(f"file 'f/{len(ts) - 1:05d}.jpg'\n")
-at = dict(events); cmd = [FF, '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', T + 'list.txt']; fl = ['[0:v]fps=30,scale=1920:960,pad=1920:1080:0:0:color=0x12261f[v0]']; n = 1; v = 'v0'
-for k, fn, a, z in caps: cmd += ['-i', fn]; fl.append(f"[{v}][{n}:v]overlay=0:960:enable='between(t,{at[k] + a:.3f},{at[k] + z:.3f})'[v{n}]"); v = f'v{n}'; n += 1
-au = []
+at = dict(events); capd = sorted((at[k] + a, at[k] + z, fn) for k, fn, a, z in caps)
+from PIL import Image
+Image.new('RGB', (1920, 120), '#12261f').save(T + 'blank.png')
+with open(T + 'caps.txt', 'w') as f:                                     # captions as a second picture track under the first
+    t = 0
+    for a, z, fn in capd:
+        a = max(a, t)
+        if a - t > .02: f.write(f"file 'blank.png'\nduration {a - t:.3f}\n")
+        f.write(f"file '{os.path.basename(fn)}'\nduration {z - a:.3f}\n"); t = z
+    f.write(f"file 'blank.png'\nduration {max(.1, end - t + 1):.3f}\nfile 'blank.png'\n")
+cc = ['-f', 'concat', '-safe', '0', '-i']; cmd = [FF, '-v', 'error', '-y', *cc, T + 'list.txt', *cc, T + 'caps.txt']; au = []; n = 2
+fl = ['[0:v]fps=30,scale=1920:960,setsar=1,format=yuv420p[a0]', '[1:v]fps=30,setsar=1,format=yuv420p[a1]', '[a0][a1]vstack=shortest=1[v]']
 for k, t in events:
     if k == '@stop': continue
-    if k[0] == '@': cmd += ['-i', 'app/audio/' + k[1:]]; fl.append(f"[{n}:a]atrim=0:{at['@stop'] - t:.3f},afade=t=out:st={at['@stop'] - t - 0.3:.3f}:d=0.3,highpass=f=250,loudnorm=I=-20,aresample=48000,adelay={int(t * 1000)}:all=1[a{n}]")
-    else: cmd += ['-i', f'{T}{k}.wav']; fl.append(f"[{n}:a]aresample=48000,adelay={int(t * 1000)}:all=1[a{n}]")
-    au.append(f'[a{n}]'); n += 1
-fl.append(''.join(au) + f'amix=inputs={len(au)}:normalize=0,apad[a]')
-subprocess.run(cmd + ['-filter_complex', ';'.join(fl), '-map', f'[{v}]', '-map', '[a]', '-t', f'{end:.2f}', '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-threads', '4', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', 'submission/video.mp4'], check=True); print('done', os.path.getsize('submission/video.mp4') // 1024, 'kB')
+    if k[0] == '@': cmd += ['-i', 'app/audio/' + k[1:]]; d = at['@stop'] - t; fl.append(f"[{n}:a]atrim=0:{d:.3f},afade=t=out:st={d - 0.3:.3f}:d=0.3,highpass=f=250,volume=2,aresample=48000,adelay={int(t * 1000)}:all=1[s{n}]")
+    else: cmd += ['-i', f'{T}{k}.wav']; fl.append(f"[{n}:a]aresample=48000,adelay={int(t * 1000)}:all=1[s{n}]")
+    au.append(f'[s{n}]'); n += 1
+fl.append(''.join(au) + f'amix=inputs={len(au)}:normalize=0,apad=whole_dur={end:.2f}[a]')
+subprocess.run(cmd + ['-filter_complex', ';'.join(fl), '-map', '[v]', '-map', '[a]', '-t', f'{end:.2f}', '-c:v', 'libx264', '-crf', '19', '-preset', 'fast', '-threads', '4', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', 'submission/video.mp4'], check=True, timeout=500); print('done', os.path.getsize('submission/video.mp4') // 1024, 'kB')

@@ -26,6 +26,7 @@ with P() as p:
             g.evaluate("delete document.body.dataset.verdict"); g.set_input_files('#file', f); code(want); ok(True, f'{w}: silent file -> {v()}')
         t = os.path.join(tmp, 'x.wav'); open(t, 'wb').write(b'not audio'); g.set_input_files('#file', t); g.wait_for_function("/could not be opened/.test(document.getElementById('verdict').textContent)"); ok(True, f'{w}: broken file gives a clear message')
         g.click('#rec'); g.wait_for_function("/Recording 0:0[2-9]/.test(document.getElementById('verdict').textContent)", timeout=15000); g.evaluate("delete document.body.dataset.verdict"); g.click('#rec'); g.wait_for_function("document.body.dataset.verdict", timeout=60000); ok(True, f'{w}: microphone recording is analysed -> {v()}')
+        ok(g.locator('#proof svg').count() == 2 and '13 online videos' in g.inner_text('#proof'), f'{w}: evidence charts are drawn')
         ok(not ext, f'{w}: nothing is sent to other hosts {ext[:2]}'); ok(not err, f'{w}: no console errors {err[:3]}')
         g.wait_for_function("navigator.serviceWorker.ready.then(()=>true)"); g.reload(); code('toot'); c.set_offline(True); g.reload(); code('toot'); ok(True, f'{w}: works offline after one visit'); c.close()
     g = b.new_page(viewport={'width': 1000, 'height': 800}, reduced_motion='reduce'); g.goto(url + '?view=flat&nosw'); g.wait_for_function("document.body.dataset.verdict==='toot'", timeout=60000); ok(g.is_visible('#c2') and not g.is_visible('#c3'), 'flat comb without WebGL')

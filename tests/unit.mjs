@@ -29,3 +29,7 @@ test('the wording never claims a missing queen', () => {
   assert.equal(w({}).code, 'none'); assert.equal(w({}).h, 'Cannot tell'); assert.equal(w({ found: [t] }).code, 'toot'); assert.equal(w({ found: [q] }).code, 'quack'); assert.equal(w({ found: [t, q] }).code, 'both'); assert.equal(w({ hive: 0 }).code, 'odd'); assert.equal(w({ health: { rms: -90, clip: 0 } }).code, 'silent'); assert.equal(w({ health: { rms: -10, clip: .2 } }).code, 'clip');
   assert.equal(w({ found: [t], hive: 0 }).code, 'maybe'); for (const c of ['none', 'odd', 'silent', 'clip', 'toot', 'quack', 'both']) assert.match(steps(c), /https:/);
 });
+test('every file the offline cache lists exists, and the published numbers are present', () => {
+  const list = [...fs.readFileSync(new URL('sw.js', root), 'utf8').match(/FILES = \[(.*?)\]/s)[1].matchAll(/'([^']+)'/g)].map(m => m[1]).filter(f => f !== './'); assert.ok(list.length > 15); for (const f of list) assert.ok(fs.existsSync(new URL(f, root)), f);
+  const e = json('app/data/eval.json'); assert.equal(e.piping.clips, 44); assert.equal(e.piping.threshold, cfg.threshold); assert.ok(e.hum.raw.hive.auc < .7);
+});
