@@ -1,17 +1,18 @@
 """Train the piping detector. usage: pipe_train.py FOLD|all OUT.pt [steps]
 A fold holds out whole YouTube videos of calls AND whole hives of background sound."""
+from scipy.fft import next_fast_len
 import sys, os, time, numpy as np, torch, torch.nn.functional as F; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pipe_features import *; from pipe_model import Net; from pipe_data import calls, hives, others
 from scipy.signal import resample_poly
 torch.set_num_threads(2); N = SR * 10 + NFFT - HOP
 def band_rms(x):
-    X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR); return np.sqrt((np.abs(X[(f > 250) & (f < 2800)]) ** 2).sum() * 2) / len(x) + 1e-9
+    m = next_fast_len(len(x), True); X = np.fft.rfft(x, m); f = np.fft.rfftfreq(m, 1 / SR); return np.sqrt((np.abs(X[(f > 250) & (f < 2800)]) ** 2).sum() * 2 / m / len(x)) + 1e-9
 def crop(x, r, n=N):
     if len(x) < n: x = np.tile(x, n // len(x) + 1)
     o = r.integers(0, len(x) - n + 1); return x[o:o + n].copy()
 def eq(x, r):
     """random smooth tilt and bumps: phones, microphones and hive walls differ"""
-    f = np.linspace(0, 1, len(x) // 2 + 1); g = np.interp(f, np.linspace(0, 1, 7), r.normal(0, 5, 7)); return np.fft.irfft(np.fft.rfft(x) * 10 ** (g / 20), len(x))
+    m = next_fast_len(len(x), True); f = np.linspace(0, 1, m // 2 + 1); g = np.interp(f, np.linspace(0, 1, 7), r.normal(0, 5, 7)); return np.fft.irfft(np.fft.rfft(x, m) * 10 ** (g / 20), m)[:len(x)]
 def speed(x, r):
     u = int(r.integers(86, 116)); return resample_poly(x, 100, u)
 def stack(f0, amp, r):
@@ -38,7 +39,7 @@ def glitch(x, r):
     return x
 def shaped(z, r, hz=400):
     """noise with the colour of z but none of its notes"""
-    k = int(hz * len(z) / SR) | 1; m = np.sqrt(np.convolve(np.abs(np.fft.rfft(z)) ** 2, np.ones(k) / k, 'same')); return np.fft.irfft(m * np.exp(2j * np.pi * r.random(len(m))), len(z)).astype(np.float32)
+    k = int(hz * len(z) / SR) | 1; q = np.r_[0, np.cumsum(np.abs(np.fft.rfft(z)) ** 2)]; i = np.arange(len(q) - 1); m = np.sqrt((q[np.minimum(i + k // 2 + 1, len(i))] - q[np.maximum(i - k // 2, 0)]) / k); return np.fft.irfft(m * np.exp(2j * np.pi * r.random(len(m))), len(z)).astype(np.float32)
 def fade(z): z = z.copy(); m = min(400, len(z) // 4); z[:m] *= np.linspace(0, 1, m); z[-m:] *= np.linspace(1, 0, m); return z
 class Synth:
     def __init__(s, C, H, O, seed): s.C, s.H, s.O, s.r = C, H, O, np.random.default_rng(seed); s.hard = []; s.hv = sorted({h['hive'] for h in H}); s.by = {k: [h for h in H if h['hive'] == k] for k in s.hv}; s.vd = sorted({(c['y'], c['video']) for c in C}); s.bv = {k: [c for c in C if (c['y'], c['video']) == k] for k in s.vd}
@@ -56,7 +57,7 @@ class Synth:
         if r.random() < .55:                                                 # decoys: pasted like a call, but not a call. Without these the network learns to spot the paste
             for _ in range(1 + (r.random() < .4)):
                 c = s.pick(s.bv[s.vd[r.integers(len(s.vd))]])['x']; n = min(N, int(r.uniform(.8, 9) * SR)); u = r.random()
-                if u < .5: z = shaped(np.resize(c, max(n, SR)), r, r.uniform(250, 900))
+                if u < .5: z = shaped(np.resize(c, 8192 * max(1, round(n / 8192))), r, r.uniform(250, 900))
                 elif u < .8: z = crop(s.pick(s.by[s.hv[r.integers(len(s.hv))]])['x'], r)[:n]
                 else: z = crop(s.pick(s.O)['x'], r)[:n]
                 z = fade(eq(z, r))[:N]; o = r.integers(0, N - len(z) + 1); x[o:o + len(z)] += z / band_rms(z) * b * 10 ** (r.uniform(-8, 22) / 20)
