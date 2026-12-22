@@ -25,12 +25,12 @@ frames = []; events = []; caps = []
 with P() as p:
     b = p.chromium.launch(channel='msedge', args=['--use-angle=d3d11', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required', '--hide-scrollbars'])
     k = b.new_page(viewport={'width': 1920, 'height': 120}); k.goto('http://127.0.0.1:8106/?nosw'); 
-    for n, s in SAY.items():
+    for n, s in {'@toot-allan-2017.flac': '[The sound of a beehive. Recording by Gerard Allan, 2017]', **SAY}.items():
         parts = [q.strip() for q in s.replace('? ', '?|').replace('. ', '.|').split('|')]; o = [''] ; 
         for q in parts: o = o + [q] if len(o[-1]) + len(q) > 105 else o[:-1] + [(o[-1] + ' ' + q).strip()]
         o = [q for q in o if q]; tot = sum(map(len, o)); at = 0
         for i, q in enumerate(o):
-            k.evaluate("t=>{document.body.innerHTML='<div style=\"position:fixed;inset:0;background:#12261f;color:#fcfbf6;display:grid;place-items:center;text-align:center;font:500 34px/1.25 Familjen Grotesk;padding:0 60px\"><span></span></div>';document.querySelector('span').textContent=t}", q); k.wait_for_timeout(60); fn = f'{T}c_{n}_{i}.png'; k.screenshot(path=fn); d = D[n] * len(q) / tot; caps.append((n, fn, at, at + d)); at += d
+            k.evaluate("t=>{document.body.innerHTML='<div style=\"position:fixed;inset:0;background:#12261f;color:#fcfbf6;display:grid;place-items:center;text-align:center;font:500 34px/1.25 Familjen Grotesk;padding:0 60px\"><span></span></div>';document.querySelector('span').textContent=t}", q); k.wait_for_timeout(60); fn = f'{T}c_{n[:5].strip("@")}_{i}.png'; k.screenshot(path=fn); d = D.get(n, 5.2) * len(q) / tot; caps.append((n, fn, at, at + d)); at += d
     k.close(); c = b.new_context(viewport={'width': 1920, 'height': 960}); g = c.new_page(); cdp = c.new_cdp_session(g)
     def fr(e): frames.append((e['metadata']['timestamp'], len(frames))); open(f'{T}f/{len(frames) - 1:05d}.jpg', 'wb').write(base64.b64decode(e['data'])); cdp.send('Page.screencastFrameAck', {'sessionId': e['sessionId']})
     code = lambda x: g.wait_for_function(f"document.body.dataset.verdict==='{x}' && document.getElementById('busy').hidden", timeout=60000)
@@ -56,12 +56,12 @@ with open(T + 'list.txt', 'w') as f:
     ts = [t - Z for t, _ in frames]; s = max(0, max([i for i, t in enumerate(ts) if t <= 0] or [0]))
     for i in range(s, len(ts)): a = max(0, ts[i]); z = ts[i + 1] if i + 1 < len(ts) else end; f.write(f"file 'f/{i:05d}.jpg'\nduration {max(.001, z - a):.4f}\n")
     f.write(f"file 'f/{len(ts) - 1:05d}.jpg'\n")
-at = dict(events); cmd = [FF, '-v', 'error', '-y', '-f', 'concat', '-i', T + 'list.txt']; fl = ['[0:v]fps=30,scale=1920:960,pad=1920:1080:0:0:color=0x12261f[v0]']; n = 1; v = 'v0'
+at = dict(events); cmd = [FF, '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', T + 'list.txt']; fl = ['[0:v]fps=30,scale=1920:960,pad=1920:1080:0:0:color=0x12261f[v0]']; n = 1; v = 'v0'
 for k, fn, a, z in caps: cmd += ['-i', fn]; fl.append(f"[{v}][{n}:v]overlay=0:960:enable='between(t,{at[k] + a:.3f},{at[k] + z:.3f})'[v{n}]"); v = f'v{n}'; n += 1
 au = []
 for k, t in events:
     if k == '@stop': continue
-    if k[0] == '@': cmd += ['-i', 'app/audio/' + k[1:]]; fl.append(f"[{n}:a]atrim=0:{at['@stop'] - t:.3f},afade=t=out:st={at['@stop'] - t - .3:.3f}:d=.3,highpass=f=250,loudnorm=I=-20,aresample=48000,adelay={int(t * 1000)}:all=1[a{n}]")
+    if k[0] == '@': cmd += ['-i', 'app/audio/' + k[1:]]; fl.append(f"[{n}:a]atrim=0:{at['@stop'] - t:.3f},afade=t=out:st={at['@stop'] - t - 0.3:.3f}:d=0.3,highpass=f=250,loudnorm=I=-20,aresample=48000,adelay={int(t * 1000)}:all=1[a{n}]")
     else: cmd += ['-i', f'{T}{k}.wav']; fl.append(f"[{n}:a]aresample=48000,adelay={int(t * 1000)}:all=1[a{n}]")
     au.append(f'[a{n}]'); n += 1
 fl.append(''.join(au) + f'amix=inputs={len(au)}:normalize=0,apad[a]')

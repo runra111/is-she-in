@@ -88,7 +88,7 @@ export class Comb {
   }
   loop() {
     this.raf = 0; if (!this.cols || !this.visible) return; const k = this.reduced ? 1 : .2, mv = this.write(k), dx = this.aim[0] - this.tilt[0], dy = this.aim[1] - this.tilt[1]; this.tilt[0] += dx * .08; this.tilt[1] += dy * .08;
-    const yaw = -.075 + this.tilt[0], p = .1 - this.tilt[1], D = this.dist; this.cam.position.set(Math.sin(yaw) * D, Math.sin(p) * D, Math.cos(yaw) * Math.cos(p) * D); this.cam.lookAt(0, 0, -1); this.r.render(this.scene, this.cam);
+    const yaw = -.075 + this.tilt[0], p = .1 - this.tilt[1], D = this.dist; this.cam.position.set(Math.sin(yaw) * D, Math.sin(p) * D, Math.cos(yaw) * Math.cos(p) * D); this.cam.lookAt(-.6, 0, -1); this.r.render(this.scene, this.cam);
     if (mv > .004 || Math.abs(dx) + Math.abs(dy) > .002) this.kick();
   }
   pick(e) {

@@ -86,12 +86,12 @@ Five-fold test. Calls are grouped by source video and hive sound by hive, so not
 | Call against the hum | Toots found | Quacks found | Loudest-tone method, both |
 |---|---|---|---|
 | -6 dB | 92% | 28% | 5% |
-| +0 dB | 97% | 47% | 9% |
+| 0 dB | 97% | 47% | 9% |
 | +6 dB | 100% | 47% | 12% |
 | +12 dB | 100% | 53% | 15% |
 | +20 dB | 95% | 44% | 26% |
 
-**Control.** The mixing itself could give the calls away. So noise with the colour of each call, but none of its notes, was mixed in the same way at 6 dB. It sets the detector off 0% of the time. Before such decoys were added to the training it was 47%. Pieces of other hives set it off 2% of the time.
+**Control.** The mixing itself could give the calls away. So noise with the colour of each call, but none of its notes, was mixed in the same way at 6 dB. It sets the detector off 0% of the time. Before such decoys were added to the training it was 47%. The decoys are made the same way as this control, so it shows that the shortcut is closed and is not an independent test. Pieces of other hives set it off 2% of the time.
 
 In 8.27 hours of sound from 16 hives with no known calls it raised 8 false alarms, about 1.0 per hour. The threshold was chosen on this same held-out sound, so expect a somewhat different rate elsewhere.
 
