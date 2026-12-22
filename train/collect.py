@@ -40,6 +40,6 @@ for f in sorted(os.listdir(W)):
     if q is None: continue
     add(f[:-4], load(W + f), project='UrBAN', hive='UB-' + h, queen=q, day=d.strftime('%Y-%m-%d'), time=t.replace('h', ':'), nobee=[])
 np.savez_compressed('data/rec.npz', **X); json.dump(rec, open('data/index.json', 'w'), indent=0)
-import collections
+import collections  # noqa
 c = collections.Counter((r['project'], r['hive'], 'queenright' if r['queen'] else 'queenless') for r in rec)
 for k in sorted(c): days = {r['day'] for r in rec if r['hive'] == k[1] and r['queen'] == (k[2] == 'queenright')}; print(*k, c[k], 'days', len(days))
