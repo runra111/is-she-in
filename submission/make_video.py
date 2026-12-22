@@ -30,12 +30,12 @@ with P() as p:
         for q in parts: o = o + [q] if len(o[-1]) + len(q) > 105 else o[:-1] + [(o[-1] + ' ' + q).strip()]
         o = [q for q in o if q]; tot = sum(map(len, o)); at = 0
         for i, q in enumerate(o):
-            k.evaluate("t=>{document.body.innerHTML='<div style=\"position:fixed;inset:0;background:#12261f;color:#fcfbf6;display:grid;place-items:center;text-align:center;font:500 34px/1.25 Familjen Grotesk;padding:0 60px\"><span></span></div>';document.querySelector('span').textContent=t}", q); k.wait_for_timeout(60); fn = f'{T}c_{n[:5].strip("@")}_{i}.png'; k.screenshot(path=fn); d = D.get(n, 5.2) * len(q) / tot; caps.append((n, fn, at, at + d)); at += d
-    k.close(); c = b.new_context(viewport={'width': 1920, 'height': 960}); g = c.new_page(); cdp = c.new_cdp_session(g)
+            k.evaluate("t=>{document.body.innerHTML='<div style=\"position:fixed;inset:0;background:#12261f;color:#fcfbf6;display:grid;place-items:center;text-align:center;font:500 36px/1.25 Familjen,sans-serif;padding:0 60px\"><span></span></div>';document.querySelector('span').textContent=t}", q); k.evaluate('document.fonts.ready'); k.wait_for_timeout(120); fn = f'{T}c_{n[:5].strip("@")}_{i}.png'; k.screenshot(path=fn); d = D.get(n, 5.2) * len(q) / tot; caps.append((n, fn, at, at + d)); at += d
+    k.close(); c = b.new_context(viewport={'width': 1536, 'height': 768}, device_scale_factor=1.25); g = c.new_page(); cdp = c.new_cdp_session(g)
     def fr(e): frames.append((e['metadata']['timestamp'], len(frames))); open(f'{T}f/{len(frames) - 1:05d}.jpg', 'wb').write(base64.b64decode(e['data'])); cdp.send('Page.screencastFrameAck', {'sessionId': e['sessionId']})
     code = lambda x: g.wait_for_function(f"document.body.dataset.verdict==='{x}' && document.getElementById('busy').hidden", timeout=60000)
-    g.goto('http://127.0.0.1:8106/?nosw'); code('toot'); g.wait_for_timeout(1500); g.mouse.move(960, 930)
-    g.add_style_tag(content='html{scroll-behavior:auto!important}'); g.evaluate("""()=>{const m=document.createElement('div');m.style.cssText='position:fixed;z-index:99;width:22px;height:22px;border-radius:50%;border:3px solid #12261f;background:#fcfbf6cc;left:0;top:0;pointer-events:none;transform:translate(1500px,900px)';document.body.append(m);addEventListener('mousemove',e=>m.style.transform=`translate(${e.clientX-11}px,${e.clientY-11}px)`);window.glide=(y,ms=1100)=>new Promise(r=>{const a=scrollY,t=performance.now();const f=n=>{const u=Math.min(1,(n-t)/ms),e=u<.5?2*u*u:1-2*(1-u)**2;scrollTo(0,a+(y-a)*e);u<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)})}""")
+    g.goto('http://127.0.0.1:8106/?nosw'); code('toot'); g.wait_for_timeout(1500); g.mouse.move(768, 745)
+    g.add_style_tag(content='html{scroll-behavior:auto!important}'); g.evaluate("""()=>{const m=document.createElement('div');m.style.cssText='position:fixed;z-index:99;width:22px;height:22px;border-radius:50%;border:3px solid #12261f;background:#fcfbf6cc;left:0;top:0;pointer-events:none;transform:translate(1200px,720px)';document.body.append(m);addEventListener('mousemove',e=>m.style.transform=`translate(${e.clientX-11}px,${e.clientY-11}px)`);window.glide=(y,ms=1100)=>new Promise(r=>{const a=scrollY,t=performance.now();const f=n=>{const u=Math.min(1,(n-t)/ms),e=u<.5?2*u*u:1-2*(1-u)**2;scrollTo(0,a+(y-a)*e);u<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)})}""")
     cdp.on('Page.screencastFrame', fr); cdp.send('Page.startScreencast', {'format': 'jpeg', 'quality': 92, 'maxWidth': 1920, 'maxHeight': 960}); g.wait_for_timeout(400); Z = time.time()
     now = lambda: time.time() - Z
     def say(n, gap=.5): events.append((n, now())); return now() + D[n] + gap
@@ -46,11 +46,11 @@ with P() as p:
     def pick(x, want): g.evaluate("delete document.body.dataset.verdict"); g.select_option('#example', x); code(want)
     click('#play'); events.append(('@toot-allan-2017.flac', now())); g.wait_for_timeout(5200); click('#play'); events.append(('@stop', now())); e = say('intro'); until(e)
     e = say('why'); until(e); e = say('what'); q = g.locator('#rec').bounding_box(); g.mouse.move(q['x'] + 100, q['y'] + 30, steps=25); g.wait_for_timeout(1500); q = g.locator('#open').bounding_box(); g.mouse.move(q['x'] + 100, q['y'] + 30, steps=20); until(e)
-    e = say('comb'); q = g.locator('#comb').bounding_box(); g.mouse.move(q['x'] + 260, q['y'] + 250, steps=20); g.mouse.move(q['x'] + 1250, q['y'] + 250, steps=70); until(e)
+    e = say('comb'); q = g.locator('#comb').bounding_box(); g.mouse.move(q['x'] + 260, q['y'] + 250, steps=20); g.mouse.move(q['x'] + 1050, q['y'] + 220, steps=70); until(e)
     e = say('close'); to('#calls'); until(e); e = say('cells'); click('#whybtn'); until(e)
     g.evaluate('glide(0)'); pick('queen', 'none'); e = say('queen'); until(e); pick('noqueen', 'none'); e = say('noq'); until(e)
     e = say('hum'); to('#proof .fig:nth-child(2)', 150); until(e); e = say('calls'); to('#proof .fig:nth-child(1)', 150); until(e)
-    e = say('next'); to('#next'); until(e); e = say('built'); g.evaluate('glide(0)'); pick('toot', 'toot'); until(e); e = say('end', 1.2); until(e); end = now(); cdp.send('Page.stopScreencast'); g.wait_for_timeout(300); b.close()
+    e = say('next'); to('#next'); until(e); e = say('built'); g.evaluate('glide(0)'); g.wait_for_timeout(300); pick('toot', 'toot'); until(e); e = say('end', 1.2); until(e); end = now(); cdp.send('Page.stopScreencast'); g.wait_for_timeout(300); b.close()
 print('frames', len(frames), 'length', round(end, 1))
 with open(T + 'list.txt', 'w') as f:
     ts = [t - Z for t, _ in frames]; s = max(0, max([i for i, t in enumerate(ts) if t <= 0] or [0]))

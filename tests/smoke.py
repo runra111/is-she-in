@@ -30,5 +30,6 @@ with P() as p:
         ok(not ext, f'{w}: nothing is sent to other hosts {ext[:2]}'); ok(not err, f'{w}: no console errors {err[:3]}')
         g.wait_for_function("navigator.serviceWorker.ready.then(()=>true)"); g.reload(); code('toot'); c.set_offline(True); g.reload(); code('toot'); ok(True, f'{w}: works offline after one visit'); c.close()
     g = b.new_page(viewport={'width': 1000, 'height': 800}, reduced_motion='reduce'); g.goto(url + '?view=flat&nosw'); g.wait_for_function("document.body.dataset.verdict==='toot'", timeout=60000); ok(g.is_visible('#c2') and not g.is_visible('#c3'), 'flat comb without WebGL')
+    g.goto(url + '?nosw'); g.wait_for_function("document.body.dataset.verdict==='toot'", timeout=60000)
     g.keyboard.press('Tab'); ok(g.evaluate("getComputedStyle(document.activeElement).outlineStyle!=='none'"), 'focus is visible'); b.close()
 print(f'{n - len(bad)} of {n} passed'); sys.exit(bool(bad))

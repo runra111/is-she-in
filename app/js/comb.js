@@ -45,7 +45,7 @@ export class Comb {
     this.woodM = new T.MeshStandardMaterial({ map: wood(), roughness: .78 });
     this.g = new T.Group(); this.scene.add(this.g); this.tilt = [0, 0]; this.aim = [0, 0]; this.cols = 0; this.dirty = true;
     this.ray = new T.Raycaster(); this.loop = this.loop.bind(this); this.visible = true;
-    new IntersectionObserver(e => { this.visible = e[0].isIntersecting; if (this.visible) this.kick(); }).observe(canvas);
+    new IntersectionObserver(e => { this.visible = e.at(-1).isIntersecting; if (this.visible) this.kick(); }).observe(canvas);
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.lost?.(); });
     if (!reduced) addEventListener('pointermove', e => { this.aim = [(e.clientX / innerWidth - .5) * .16, (e.clientY / innerHeight - .5) * .08]; this.kick(); }, { passive: true });
   }
