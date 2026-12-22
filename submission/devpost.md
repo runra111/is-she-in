@@ -1,6 +1,6 @@
 # Is She In?
 
-**Tagline:** Hear whether a beehive still has its queen (48 characters)
+**Tagline:** Hear a queen bee call, or be told it cannot tell
 
 **Event:** SLAY HACKS 2026
 
