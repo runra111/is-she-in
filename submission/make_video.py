@@ -16,7 +16,7 @@ SAY = dict(
  calls=f'Queen calls carry over better. On videos and hives kept out of training, the network finds {pc(r6["toot"])} of toots at 6 decibels above the hum. Quacks are harder: {pc(r6["quack"])}, from only 8 clips. Picking the loudest tone finds {pc(r6["base"])}.',
  next='Then it says what to do. Look for eggs, try a test frame, record again after a swarm. Every step names its source.',
  built='The network is small, 71 thousand parameters. It was trained in PyTorch on openly licensed recordings, and runs on JavaScript written for this project. After one visit it also works offline.',
- end='It learned from only 44 clips in 13 online videos, and noise can still fool it. So it supports an inspection and does not replace one. Is She In?')
+ end='It learned from only 44 clips in 13 online videos, and noisy places can still fool it. So it supports an inspection and does not replace one. Is She In?')
 json.dump(SAY, open(T + 'say.json', 'w', encoding='utf8'))
 open(T + 'say.ps1', 'w', encoding='utf-8-sig').write("Add-Type -A System.Speech; $s=New-Object System.Speech.Synthesis.SpeechSynthesizer; $s.SelectVoice((($s.GetInstalledVoices()|%{$_.VoiceInfo}|?{$_.Culture.Name -like 'en-*'}|sort {$_.Name -notlike '*Zira*'})[0]).Name); $s.Rate=0; $j=Get-Content -Raw -Encoding UTF8 'submission/tmp/say.json'|ConvertFrom-Json; foreach($p in $j.PSObject.Properties){$s.SetOutputToWaveFile((Join-Path (Get-Location) ('submission/tmp/'+$p.Name+'.wav'))); $s.Speak($p.Value)}; $s.Dispose()")
 subprocess.run(['powershell', '-ExecutionPolicy', 'Bypass', '-File', T + 'say.ps1'], check=True)

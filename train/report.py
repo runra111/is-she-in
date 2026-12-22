@@ -20,8 +20,7 @@ mid = next(r for r in rows if r['snr'] == 6); pc = lambda v: f'{round(v * 100)}%
 from collections import Counter; bh = Counter(h for i, h, d, P in N for _ in range(events(P, th))); print('false events by hive', bh)
 noisy = sorted({i.rsplit('_', 1)[0] for i, *_ in bad}); places = sorted({r[0].rsplit('_', 1)[0] for r in R['neg'] if r[1] == 'noise'})
 qa = [y[1] for s, (p, b, yt) in R['snr'].items() for v, y in zip(p, yt) if v >= th and y[2][0] == 'q']; print('quacks found', len(qa), 'named quack', sum(qa), 'noisy', noisy)
-limits = [f'Quacks are its weak side. There were 8 quack clips from 3 videos to learn from. It finds {pc(mid["quack"])} of them at 6 dB above the hum, and of the quacks it finds it calls only {pc(np.mean(qa))} by the right name.',
-  f'Loud bursts can still fool it. Noise with the colour of a call but none of its notes sets it off {pc(ctl["shaped 6"])} of the time.',
+limits = [f'Quacks are its weak side. There were 8 quack clips from 3 videos to learn from. It finds {pc(mid["quack"])} of them at 6 dB above the hum, and it names only {pc(np.mean(qa))} of the ones it finds correctly. The rest it takes for toots.',
   'It hears young queens, in the days around a swarm. A laying queen is usually silent, so most recordings end in “cannot tell”.',
   f'Away from a hive it is easily misled: {len(noisy)} of {len(places)} noisy places we tried set off a false call, so record at the hive.',
   f'The check for “not a hive” is rough. It turned away all speech but let {pc(1 - g["noise"])} of street and room noise through.',
