@@ -136,7 +136,7 @@ if ('serviceWorker' in navigator && !new URLSearchParams(location.search).has('n
   const got = new Promise(r => { S.ready = r; }); $('steps').innerHTML = steps('none'); $('sources').innerHTML = sources();
   const data = async f => (await fetch(new URL(f, import.meta.url))).json();
   const [ex, ev] = await Promise.all([data('../audio/examples.json').catch(() => []), data('../data/eval.json').catch(() => null), makeComb()]); examples = ex; if (ev) drawProof($('proof'), ev);
-  $('example').innerHTML = '<option value="">Your own recording</option>' + ex.map(e => `<option value="${e.id}">${e.name}</option>`).join('');
+  $('example').innerHTML = '<option value="">Your own recording</option>' + ex.filter(e => !e.only_ref).map(e => `<option value="${e.id}">${e.name}</option>`).join('');
   $('refs').innerHTML = ex.filter(e => e.ref).map(e => `<li><button type="button" data-ref="${e.id}" aria-label="Play ${e.name}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></button><div>${e.name}<small>${e.credit}</small></div></li>`).join('');
   let au; $('refs').onclick = e => { const b = e.target.closest('button'); if (!b) return; const x = ex.find(q => q.id === b.dataset.ref); if (au && !au.paused && au.dataset.id === x.id) { au.pause(); return; } au?.pause(); player.stop(); tick(); au = new Audio(new URL(`../audio/${x.file}`, import.meta.url)); au.dataset.id = x.id; au.play(); };
   await got; if (ex.length) { $('example').value = ex[0].id; await example(ex[0].id); } else say('Ready', 'Record a hive or open a recording.');

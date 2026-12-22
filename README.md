@@ -95,14 +95,16 @@ Five-fold test. Calls are grouped by source video and hive sound by hive, so not
 
 In 8.27 hours of sound from 16 hives with no known calls it raised 8 false alarms, about 1.0 an hour. The threshold was chosen on this same held-out sound, so expect a somewhat different rate elsewhere.
 
-The mixing makes this a controlled test, not a field trial. One recording outside all training data (Gerard Allan, 2017) is found correctly; the app opens with it.
+The mixing makes this a controlled test, not a field trial. One recording outside all training data (Gerard Allan, 2017) is found correctly, and the app opens with it.
+
+**The hive check** has a cut-off of 0.25, chosen on held-out data. There it keeps 82% of true call clips and 92% of all hive sound, and it casts doubt on 67% of the noise that sets off a false call. The Gerard Allan recording passes narrowly, at about 0.27. The cut-off was lowered from 0.30 after that recording had been seen, so it is an outside test for the call detector but not for the hive check.
 
 ## Limitations
 
 - Quacks are its weak side. There were 8 quack clips from 3 videos to learn from. It finds 47% of them at 6 dB above the hum, and it names only 33% of the ones it finds correctly. The rest it takes for toots.
 - It hears young queens, in the days around a swarm. A laying queen is usually silent, so most recordings end in “cannot tell”.
 - Away from a hive it is easily misled: 3 of 7 noisy places we tried set off a false call, so record at the hive.
-- The check for “not a hive” is rough. It turned away all speech but let 42% of street and room noise through.
+- The check for “not a hive” is rough. It turned away all speech but let 58% of street and room noise through.
 - All 44 call clips came from 13 online videos. It has not been tested by beekeepers in the field.
 - Up to 20 minutes per recording are analysed.
 - Some phones process the microphone signal and may remove hive sound. The page asks the browser to turn this off and says so when it cannot.

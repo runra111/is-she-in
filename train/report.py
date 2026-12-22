@@ -16,7 +16,7 @@ best = lambda a, b: max((a, b), key=lambda r: r['auc'])
 raw_h = {s: best(hum['raw']['trees'][s], hum['raw']['linear'][s]) for s in ('random', 'hive', 'project')}
 M = {n: {**best(hum['mspb'][k]['trees'], hum['mspb'][k]['linear']), 'events': hum['mspb'][k]['events'], 'colonies': hum['mspb'][k]['colonies'], 'event_colonies': hum['mspb'][k]['event_colonies']} for n, k in (('alone', 'alone'), ('neighbours', 'neighbours'), ('own', 'own past'))}
 CT = json.load(open('data/eval_control.json')); ctl = {k: float((np.array(v) >= th).mean()) for k, v in CT.items()}; print('control', ctl)
-mid = next(r for r in rows if r['snr'] == 6); pc = lambda v: f'{round(v * 100)}%'; g = gate['unseen hive or place']['0.3']; hv = [v for k, v in g.items() if k not in ('speech', 'noise', 'wind')]
+mid = next(r for r in rows if r['snr'] == 6); pc = lambda v: f'{round(v * 100)}%'; g = gate['unseen hive or place']['0.25']; hv = [v for k, v in g.items() if k not in ('speech', 'noise', 'wind')]; print('gate', g)
 from collections import Counter; bh = Counter(h for i, h, d, P in N for _ in range(events(P, th))); print('false events by hive', bh)
 noisy = sorted({i.rsplit('_', 1)[0] for i, *_ in bad}); places = sorted({r[0].rsplit('_', 1)[0] for r in R['neg'] if r[1] == 'noise'})
 qa = [y[1] for s, (p, b, yt) in R['snr'].items() for v, y in zip(p, yt) if v >= th and y[2][0] == 'q']; print('quacks found', len(qa), 'named quack', sum(qa), 'noisy', noisy)

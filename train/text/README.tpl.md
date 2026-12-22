@@ -80,7 +80,9 @@ Five-fold test. Calls are grouped by source video and hive sound by hive, so not
 
 @@FALSE@@ The threshold was chosen on this same held-out sound, so expect a somewhat different rate elsewhere.
 
-The mixing makes this a controlled test, not a field trial. One recording outside all training data (Gerard Allan, 2017) is found correctly; the app opens with it.
+The mixing makes this a controlled test, not a field trial. One recording outside all training data (Gerard Allan, 2017) is found correctly, and the app opens with it.
+
+**The hive check** has a cut-off of 0.25, chosen on held-out data. There it keeps 82% of true call clips and 92% of all hive sound, and it casts doubt on 67% of the noise that sets off a false call. The Gerard Allan recording passes narrowly, at about 0.27. The cut-off was lowered from 0.30 after that recording had been seen, so it is an outside test for the call detector but not for the hive check.
 
 ## Limitations
 

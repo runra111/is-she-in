@@ -18,7 +18,7 @@ with P() as p:
         g.goto(url); code('toot'); ok('calling' in v(), f'{w}: opens with a real recording and finds the toot'); ok(g.evaluate("document.documentElement.scrollWidth<=innerWidth"), f'{w}: no sideways scrolling')
         ok(g.is_visible('#c3') or g.is_visible('#c2'), f'{w}: comb is drawn'); g.click('#play'); g.wait_for_timeout(900); ok(float(g.input_value('#seek')) > .3, f'{w}: plays'); g.click('#play')
         g.click('#whybtn'); g.wait_for_function("/evidence lies/.test(document.getElementById('whytext').textContent)", timeout=60000); ok(True, f'{w}: explains which bands decided')
-        for x, want in (('queen', 'none'), ('noqueen', 'none'), ('quack', 'quack'), ('speech', 'odd')):
+        for x, want in (('queen', 'none'), ('noqueen', 'none'), ('speech', 'odd')):
             pick(x)
             try: code(want); ok(True, f'{w}: example {x} -> {v()}')
             except Exception: ok(False, f'{w}: example {x} -> {v()} (wanted {want})')

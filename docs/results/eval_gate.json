@@ -5,18 +5,31 @@
    "CJ": 0.0,
    "GH": 0.0,
    "NU": 0.0,
-   "UB": 0.088,
-   "noise": 0.429,
+   "UB": 0.062,
+   "call": 0.182,
+   "noise": 0.345,
    "speech": 1.0,
-   "wind": 0.967
+   "wind": 0.667
+  },
+  "0.25": {
+   "CF": 0.0,
+   "CJ": 0.0,
+   "GH": 0.0,
+   "NU": 0.007,
+   "UB": 0.092,
+   "call": 0.182,
+   "noise": 0.417,
+   "speech": 1.0,
+   "wind": 0.867
   },
   "0.3": {
    "CF": 0.0,
    "CJ": 0.0,
    "GH": 0.0,
-   "NU": 0.0,
-   "UB": 0.151,
-   "noise": 0.583,
+   "NU": 0.007,
+   "UB": 0.14,
+   "call": 0.205,
+   "noise": 0.429,
    "speech": 1.0,
    "wind": 0.967
   },
@@ -25,8 +38,9 @@
    "CJ": 0.0,
    "GH": 0.0,
    "NU": 0.014,
-   "UB": 0.213,
-   "noise": 0.75,
+   "UB": 0.215,
+   "call": 0.273,
+   "noise": 0.595,
    "speech": 1.0,
    "wind": 1.0
   }
@@ -36,31 +50,87 @@
    "CF": 0.0,
    "CJ": 0.0,
    "GH": 0.0,
-   "NU": 0.0,
-   "UB": 0.264,
-   "noise": 0.429,
+   "NU": 0.007,
+   "UB": 0.311,
+   "call": 0.409,
+   "noise": 0.357,
    "speech": 1.0,
-   "wind": 0.833
+   "wind": 0.083
+  },
+  "0.25": {
+   "CF": 0.0,
+   "CJ": 0.0,
+   "GH": 0.0,
+   "NU": 0.007,
+   "UB": 0.325,
+   "call": 0.545,
+   "noise": 0.393,
+   "speech": 1.0,
+   "wind": 0.233
   },
   "0.3": {
    "CF": 0.0,
    "CJ": 0.0,
    "GH": 0.0,
    "NU": 0.007,
-   "UB": 0.314,
-   "noise": 0.607,
+   "UB": 0.357,
+   "call": 0.591,
+   "noise": 0.393,
    "speech": 1.0,
-   "wind": 0.967
+   "wind": 0.433
   },
   "0.5": {
    "CF": 0.0,
    "CJ": 0.0,
    "GH": 0.0,
-   "NU": 0.021,
-   "UB": 0.431,
-   "noise": 0.714,
+   "NU": 0.014,
+   "UB": 0.466,
+   "call": 0.727,
+   "noise": 0.631,
    "speech": 1.0,
    "wind": 1.0
+  }
+ },
+ "cutoff": {
+  "0.05": {
+   "true_calls_kept": 0.886,
+   "false_call_noise_doubted": 0.375,
+   "hive_sound_kept": 0.99
+  },
+  "0.1": {
+   "true_calls_kept": 0.886,
+   "false_call_noise_doubted": 0.458,
+   "hive_sound_kept": 0.978
+  },
+  "0.15": {
+   "true_calls_kept": 0.864,
+   "false_call_noise_doubted": 0.583,
+   "hive_sound_kept": 0.97
+  },
+  "0.2": {
+   "true_calls_kept": 0.818,
+   "false_call_noise_doubted": 0.583,
+   "hive_sound_kept": 0.947
+  },
+  "0.25": {
+   "true_calls_kept": 0.818,
+   "false_call_noise_doubted": 0.667,
+   "hive_sound_kept": 0.924
+  },
+  "0.3": {
+   "true_calls_kept": 0.795,
+   "false_call_noise_doubted": 0.667,
+   "hive_sound_kept": 0.888
+  },
+  "0.4": {
+   "true_calls_kept": 0.727,
+   "false_call_noise_doubted": 0.75,
+   "hive_sound_kept": 0.858
+  },
+  "0.5": {
+   "true_calls_kept": 0.727,
+   "false_call_noise_doubted": 0.917,
+   "hive_sound_kept": 0.826
   }
  }
 }

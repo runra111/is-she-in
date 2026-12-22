@@ -69,7 +69,7 @@ JavaScript, Web Audio API, Web Workers, three.js, WebGL, service worker, Python,
 - Quacks are its weak side. There were 8 quack clips from 3 videos to learn from. It finds 47% of them at 6 dB above the hum, and it names only 33% of the ones it finds correctly. The rest it takes for toots.
 - It hears young queens, in the days around a swarm. A laying queen is usually silent, so most recordings end in “cannot tell”.
 - Away from a hive it is easily misled: 3 of 7 noisy places we tried set off a false call, so record at the hive.
-- The check for “not a hive” is rough. It turned away all speech but let 42% of street and room noise through.
+- The check for “not a hive” is rough. It turned away all speech but let 58% of street and room noise through.
 - All 44 call clips came from 13 online videos. It has not been tested by beekeepers in the field.
 - It supports an inspection and does not replace one.
 
