@@ -36,6 +36,10 @@ def glitch(x, r):
     """recorder faults: drop-outs and sudden changes of gain"""
     for _ in range(r.integers(1, 5)): a = r.integers(0, N); b = a + int(r.uniform(.05, 1.5) * SR); x[a:b] *= r.choice([0, .05, 6, 15])
     return x
+def shaped(z, r, hz=400):
+    """noise with the colour of z but none of its notes"""
+    k = int(hz * len(z) / SR) | 1; m = np.sqrt(np.convolve(np.abs(np.fft.rfft(z)) ** 2, np.ones(k) / k, 'same')); return np.fft.irfft(m * np.exp(2j * np.pi * r.random(len(m))), len(z)).astype(np.float32)
+def fade(z): z = z.copy(); m = min(400, len(z) // 4); z[:m] *= np.linspace(0, 1, m); z[-m:] *= np.linspace(1, 0, m); return z
 class Synth:
     def __init__(s, C, H, O, seed): s.C, s.H, s.O, s.r = C, H, O, np.random.default_rng(seed); s.hard = []; s.hv = sorted({h['hive'] for h in H}); s.by = {k: [h for h in H if h['hive'] == k] for k in s.hv}; s.vd = sorted({(c['y'], c['video']) for c in C}); s.bv = {k: [c for c in C if (c['y'], c['video']) == k] for k in s.vd}
     def back(s):
@@ -49,6 +53,13 @@ class Synth:
         r = s.r; x = s.back(); y = np.zeros((63, 2), np.float32); b = band_rms(x)
         if r.random() < .35: z = tone(r); x = x + z / band_rms(z) * b * 10 ** (r.uniform(-15, 12) / 20)
         if r.random() < .15: x = x + (lambda z: z / band_rms(z) * b * 10 ** (r.uniform(-15, 5) / 20))(crop(s.pick(s.O)['x'], r))
+        if r.random() < .55:                                                 # decoys: pasted like a call, but not a call. Without these the network learns to spot the paste
+            for _ in range(1 + (r.random() < .4)):
+                c = s.pick(s.bv[s.vd[r.integers(len(s.vd))]])['x']; n = min(N, int(r.uniform(.8, 9) * SR)); u = r.random()
+                if u < .5: z = shaped(np.resize(c, max(n, SR)), r, r.uniform(250, 900))
+                elif u < .8: z = crop(s.pick(s.by[s.hv[r.integers(len(s.hv))]])['x'], r)[:n]
+                else: z = crop(s.pick(s.O)['x'], r)[:n]
+                z = fade(eq(z, r))[:N]; o = r.integers(0, N - len(z) + 1); x[o:o + len(z)] += z / band_rms(z) * b * 10 ** (r.uniform(-8, 22) / 20)
         if r.random() < .6:
             for _ in range(1 + (r.random() < .3)):
                 vs = [v for v in s.vd if v[0] == int(r.random() < .45)] or s.vd; c = s.pick(s.bv[vs[r.integers(len(vs))]]); z = eq(speed(c['x'], r), r)

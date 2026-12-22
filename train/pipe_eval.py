@@ -8,7 +8,7 @@ def nets(k): n = Net(); n.load_state_dict(torch.load(f'data/f_{k}.pt', weights_o
 M = {k: nets(k) for k in range(5)} if __name__ == '__main__' else {}; STEP = 6 * SR                     # 10 s windows every 6 s, keep the middle
 def windows(x):
     if len(x) < N: x = np.r_[x, np.zeros(N - len(x), np.float32)]
-    s = list(range(0, len(x) - N + 1, STEP)); return s, np.stack([norm(spec(x[i:i + N])[:T]) for i in s]).astype(np.float32)
+    s = list(range(0, len(x) - N + 1, STEP)); e = (len(x) - N) // 1280 * 1280; s += [e] if e > s[-1] else []; return s, np.stack([norm(spec(x[i:i + N])[:T]) for i in s]).astype(np.float32)
 def run(net, x):
     s, W = windows(x)
     with torch.no_grad(): p = np.concatenate([torch.sigmoid(net(torch.from_numpy(W[i:i + 64])[:, None])).numpy() for i in range(0, len(W), 64)])

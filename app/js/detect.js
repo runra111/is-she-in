@@ -3,9 +3,16 @@ import { T, NB, HOP, NFFT, SR, norm, bandHz } from './dsp.js';
 export const STEP = .16, HOPW = 300;                                        // one score every 160 ms; a window every 6 s
 export const at = i => i * STEP + NFFT / 2 / SR;                            // score index -> seconds
 const tri = Float32Array.from({ length: 63 }, (_, i) => Math.min(i + 1, 63 - i) / 32);
-export function starts(nf) { const o = [0]; while (o.at(-1) + T < nf) o.push(o.at(-1) + HOPW); return o; }
+/** window starts; the last one is pulled back so that it ends with the recording */
+export function starts(nf) { const o = [0], last = Math.floor((nf - T) / 8) * 8; while (o.at(-1) < last) o.push(Math.min(last, o.at(-1) + HOPW)); return o; }
+/** A recording under 10 s is mirrored to fill the window. Padding it with silence would add an edge the network could mistake for something. */
+export function fill(S) {
+  const n = S.length / NB; if (n >= T || n < 2) return S; const o = new Float32Array(T * NB);
+  for (let t = 0; t < T; t++) { const k = t % (2 * n - 2), i = k < n ? k : 2 * n - 2 - k; o.set(S.subarray(i * NB, i * NB + NB), t * NB); } return o;
+}
 export function scores(S, net, onProgress) {
-  const nf = S.length / NB, L = Math.ceil(nf / 8), P = new Float32Array(L * 2), w = new Float32Array(L), st = starts(nf);
+  const nf = S.length / NB, L = Math.ceil(nf / 8); S = fill(S);
+  const P = new Float32Array(L * 2), w = new Float32Array(L), st = starts(nf);
   st.forEach((s, k) => {
     const p = net.run(norm(S, s)), o = Math.round(s / 8);
     for (let i = 0; i < 63 && o + i < L; i++) { P[(o + i) * 2] += p[i * 2] * tri[i]; P[(o + i) * 2 + 1] += p[i * 2 + 1] * tri[i]; w[o + i] += tri[i]; }
@@ -44,6 +51,7 @@ export function pitch(S, from, to) {
 }
 /** Hide one block of the picture at a time and see how far the score of this call falls. */
 export function* occlude(S, net, call, bands = 16, parts = 12) {
+  S = fill(S);
   const nf = S.length / NB, k = call.kind === 'toot' ? 0 : 1, mid = (call.from + call.to) / 2, c = Math.max(0, Math.min(Math.max(0, nf - T), Math.round(mid * SR / HOP - T / 2))), X = norm(S, c);
   const i0 = Math.max(0, Math.floor((call.from - at(0)) / STEP - c / 8)), i1 = Math.min(62, Math.ceil((call.to - at(0)) / STEP - c / 8)), f0 = Math.max(0, i0 * 8), f1 = Math.min(T, i1 * 8 + 8);
   const val = p => { let s = 0; for (let i = i0; i <= i1; i++) s += Math.log((p[i * 2 + k] + 1e-4) / (1 - p[i * 2 + k] + 1e-4)); return s / (i1 - i0 + 1); };
