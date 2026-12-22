@@ -69,7 +69,7 @@ export class Comb {
   }
   size() {
     const w = this.canvas.clientWidth, h = this.canvas.clientHeight; if (!w || !h) return; this.r.setPixelRatio(Math.min(devicePixelRatio, 2)); this.r.setSize(w, h, false); this.cam.aspect = w / h;
-    const f = Math.tan(this.cam.fov * Math.PI / 360), [ow, oh] = this.outer || [100, 50]; this.dist = Math.max((ow * .497) / (f * this.cam.aspect), (oh * .56) / f) + 3; this.cam.updateProjectionMatrix(); this.kick();
+    const f = Math.tan(this.cam.fov * Math.PI / 360), [ow, oh] = this.outer || [100, 50]; this.dist = Math.max((ow * .53) / (f * this.cam.aspect), (oh * .56) / f) + 3; this.cam.updateProjectionMatrix(); this.kick();
   }
   /** level 0..1 per cell; cap 0..1 per cell; kind 1 toot, 2 quack */
   set(level, cap, kind) { this.level.set(level); this.cap.set(cap); this.kind.set(kind); this.kick(); }

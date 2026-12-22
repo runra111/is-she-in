@@ -38,7 +38,7 @@ Recordings stay on the device. After the first visit the page works offline.
 | Both kinds, by picking the loudest tone | 12% |
 | Noise without notes (should be 0%) | 0% |
 
-In 8.27 hours of sound from 16 hives with no known calls it raised 8 false alarms, about 1.0 an hour.
+In 8.27 hours of sound from 16 hives with no known calls it raised 8 false alarms, about 1.0 per hour.
 
 ## Challenges we ran into
 
@@ -66,9 +66,9 @@ JavaScript, Web Audio API, Web Workers, three.js, WebGL, service worker, Python,
 
 ## Limits
 
-- Quacks are its weak side. There were 8 quack clips from 3 videos to learn from. It finds 47% of them at 6 dB above the hum, and it names only 33% of the ones it finds correctly. The rest it takes for toots.
+- Quacks are its weak side. There were 8 quack clips from 3 videos to learn from. It finds 47% of them at 6 dB above the hum, and gives 33% of those the right name. The rest it takes for toots.
 - It hears young queens, in the days around a swarm. A laying queen is usually silent, so most recordings end in “cannot tell”.
-- Away from a hive it is easily misled: 3 of 7 noisy places we tried set off a false call, so record at the hive.
+- Away from a hive it is easily misled: 3 of 7 noisy places tested set off a false call, so record at the hive.
 - The check for “not a hive” is rough. It turned away all speech but let 58% of street and room noise through.
 - All 44 call clips came from 13 online videos. It has not been tested by beekeepers in the field.
 - It supports an inspection and does not replace one.

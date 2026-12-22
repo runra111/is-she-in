@@ -6,6 +6,6 @@ with P() as p:
     code = lambda x: g.wait_for_function(f"document.body.dataset.verdict==='{x}' && document.getElementById('busy').hidden", timeout=60000)
     def shot(n, sel=None, off=30): g.evaluate("([s,o])=>{document.documentElement.style.scrollBehavior='auto';scrollTo(0,s?document.querySelector(s).getBoundingClientRect().top+scrollY-o:0)}", [sel, off]); g.wait_for_timeout(1200); g.screenshot(path=f'{D}/{n}.png')
     def pick(x, w): g.evaluate("delete document.body.dataset.verdict"); g.select_option('#example', x); code(w)
-    g.goto('http://127.0.0.1:8106/?nosw'); code('toot'); shot('1-toot'); g.click('#whybtn'); g.wait_for_function("/evidence lies/.test(document.getElementById('whytext').textContent)", timeout=60000); shot('2-why', '#calls')
-    pick('noqueen', 'none'); shot('3-cannot-tell'); shot('4-next', '#next'); shot('5-evidence', '#sure'); g.close()
+    g.goto('http://127.0.0.1:8106/?nosw'); code('toot'); shot('1-toot'); g.click('#whybtn'); g.wait_for_function("/evidence lies/.test(document.getElementById('whytext').textContent)", timeout=60000); shot('2-why', '#calls', -70)
+    pick('noqueen', 'none'); shot('3-cannot-tell'); shot('4-next', '#next', -70); shot('5-evidence', '#sure', -70); g.close()
     b.close()

@@ -24,7 +24,7 @@
   "id": "quack",
   "file": "quack-synthetic.flac",
   "name": "Quacking, imitated by a computer",
-  "credit": "Made by us from the published pitch and rhythm. We found no real one with an open licence.",
+  "credit": "Generated from the published pitch and rhythm. No real one was found with an open licence.",
   "ref": true,
   "only_ref": true
  },

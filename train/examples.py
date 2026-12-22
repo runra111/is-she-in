@@ -22,6 +22,6 @@ subprocess.run([FF, '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '
 E = [dict(id='toot', file='toot-allan-2017.flac', name='Young queen tooting', credit=CO, ref=True),
      dict(id='queen', file='nuhive-1-queen.flac', name='Hive with a queen, no calls', credit=NU, ref=True),
      dict(id='noqueen', file='nuhive-1-no-queen.flac', name='The same hive without a queen', credit=NU, ref=True),
-     dict(id='quack', file='quack-synthetic.flac', name='Quacking, imitated by a computer', credit='Made by us from the published pitch and rhythm. We found no real one with an open licence.', ref=True, only_ref=True),
+     dict(id='quack', file='quack-synthetic.flac', name='Quacking, imitated by a computer', credit='Generated from the published pitch and rhythm. No real one was found with an open licence.', ref=True, only_ref=True),
      dict(id='speech', file='speech.flac', name='A person talking, no hive', credit=LS, ref=False)]
 json.dump(E, open('app/audio/examples.json', 'w', encoding='utf8', newline='\n'), indent=1)

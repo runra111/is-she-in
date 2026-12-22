@@ -93,7 +93,7 @@ Five-fold test. Calls are grouped by source video and hive sound by hive, so not
 
 **Control.** The mixing itself could give the calls away. So noise with the colour of each call, but none of its notes, was mixed in the same way at 6 dB. It sets the detector off 0% of the time. Before such decoys were added to the training it was 47%. Pieces of other hives set it off 2% of the time.
 
-In 8.27 hours of sound from 16 hives with no known calls it raised 8 false alarms, about 1.0 an hour. The threshold was chosen on this same held-out sound, so expect a somewhat different rate elsewhere.
+In 8.27 hours of sound from 16 hives with no known calls it raised 8 false alarms, about 1.0 per hour. The threshold was chosen on this same held-out sound, so expect a somewhat different rate elsewhere.
 
 The mixing makes this a controlled test, not a field trial. One recording outside all training data (Gerard Allan, 2017) is found correctly, and the app opens with it.
 
@@ -101,9 +101,9 @@ The mixing makes this a controlled test, not a field trial. One recording outsid
 
 ## Limitations
 
-- Quacks are its weak side. There were 8 quack clips from 3 videos to learn from. It finds 47% of them at 6 dB above the hum, and it names only 33% of the ones it finds correctly. The rest it takes for toots.
+- Quacks are its weak side. There were 8 quack clips from 3 videos to learn from. It finds 47% of them at 6 dB above the hum, and gives 33% of those the right name. The rest it takes for toots.
 - It hears young queens, in the days around a swarm. A laying queen is usually silent, so most recordings end in “cannot tell”.
-- Away from a hive it is easily misled: 3 of 7 noisy places we tried set off a false call, so record at the hive.
+- Away from a hive it is easily misled: 3 of 7 noisy places tested set off a false call, so record at the hive.
 - The check for “not a hive” is rough. It turned away all speech but let 58% of street and room noise through.
 - All 44 call clips came from 13 online videos. It has not been tested by beekeepers in the field.
 - Up to 20 minutes per recording are analysed.
@@ -115,7 +115,7 @@ It supports an inspection and does not replace one.
 
 - [Fourer and Orlowska 2022](https://hal.science/hal-03793759) built the call dataset and a research detector for toots and quacks. This project adds a tool people can use: on the device, with explanations and refusals.
 - [Bee Health Guru](https://missoulacurrent.com/hive-health-app) is a phone app that reports several conditions, including queenlessness, from hive sound. This page answers one narrower question and publishes its error rates.
-- We found no other browser tool that detects queen calls, but our search was not exhaustive.
+- The search for this project found no other browser tool that detects queen calls, but it was not exhaustive.
 
 ## Credits and licences
 

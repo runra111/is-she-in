@@ -96,7 +96,7 @@ It supports an inspection and does not replace one.
 
 - [Fourer and Orlowska 2022](https://hal.science/hal-03793759) built the call dataset and a research detector for toots and quacks. This project adds a tool people can use: on the device, with explanations and refusals.
 - [Bee Health Guru](https://missoulacurrent.com/hive-health-app) is a phone app that reports several conditions, including queenlessness, from hive sound. This page answers one narrower question and publishes its error rates.
-- We found no other browser tool that detects queen calls, but our search was not exhaustive.
+- The search for this project found no other browser tool that detects queen calls, but it was not exhaustive.
 
 ## Credits and licences
 
