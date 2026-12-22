@@ -1,0 +1,10 @@
+node_modules/
+data/
+.venv/
+submission/video.mp4
+submission/*.webm
+submission/tmp/
+__pycache__/
+*.pt
+.tmp/
+test-results/
