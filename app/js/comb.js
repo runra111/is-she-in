@@ -33,7 +33,7 @@ export class Comb {
   constructor(canvas, { reduced }) {
     this.canvas = canvas; this.reduced = reduced;
     const r = this.r = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
-    r.shadowMap.enabled = true; r.shadowMap.type = T.PCFSoftShadowMap; r.toneMapping = T.NeutralToneMapping; r.toneMappingExposure = 1.02;
+    r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.toneMapping = T.NeutralToneMapping; r.toneMappingExposure = 1.02;
     this.scene = new T.Scene(); this.cam = new T.PerspectiveCamera(24, 2, 1, 2000);
     const pm = new T.PMREMGenerator(r); this.scene.environment = pm.fromScene(new T.RoomEnvironment(), .05).texture; this.scene.environmentIntensity = .42;
     this.scene.add(new T.HemisphereLight('#ffffff', '#9fb7ae', .55));
@@ -69,7 +69,7 @@ export class Comb {
   }
   size() {
     const w = this.canvas.clientWidth, h = this.canvas.clientHeight; if (!w || !h) return; this.r.setPixelRatio(Math.min(devicePixelRatio, 2)); this.r.setSize(w, h, false); this.cam.aspect = w / h;
-    const f = Math.tan(this.cam.fov * Math.PI / 360), [ow, oh] = this.outer || [100, 50]; this.dist = Math.max((ow * .515) / (f * this.cam.aspect), (oh * .6) / f) + 3; this.cam.updateProjectionMatrix(); this.kick();
+    const f = Math.tan(this.cam.fov * Math.PI / 360), [ow, oh] = this.outer || [100, 50]; this.dist = Math.max((ow * .497) / (f * this.cam.aspect), (oh * .56) / f) + 3; this.cam.updateProjectionMatrix(); this.kick();
   }
   /** level 0..1 per cell; cap 0..1 per cell; kind 1 toot, 2 quack */
   set(level, cap, kind) { this.level.set(level); this.cap.set(cap); this.kind.set(kind); this.kick(); }
@@ -88,7 +88,7 @@ export class Comb {
   }
   loop() {
     this.raf = 0; if (!this.cols || !this.visible) return; const k = this.reduced ? 1 : .2, mv = this.write(k), dx = this.aim[0] - this.tilt[0], dy = this.aim[1] - this.tilt[1]; this.tilt[0] += dx * .08; this.tilt[1] += dy * .08;
-    const yaw = -.1 + this.tilt[0], p = .1 - this.tilt[1], D = this.dist; this.cam.position.set(Math.sin(yaw) * D, Math.sin(p) * D, Math.cos(yaw) * Math.cos(p) * D); this.cam.lookAt(0, 0, -1); this.r.render(this.scene, this.cam);
+    const yaw = -.075 + this.tilt[0], p = .1 - this.tilt[1], D = this.dist; this.cam.position.set(Math.sin(yaw) * D, Math.sin(p) * D, Math.cos(yaw) * Math.cos(p) * D); this.cam.lookAt(0, 0, -1); this.r.render(this.scene, this.cam);
     if (mv > .004 || Math.abs(dx) + Math.abs(dy) > .002) this.kick();
   }
   pick(e) {

@@ -2,9 +2,10 @@
 import sys, os, json, numpy as np, torch; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pipe_features import *; from pipe_model import Net; from pipe_data import calls, hives, others; from pipe_train import band_rms, crop, clean, N
 from sklearn.metrics import roc_auc_score
-torch.set_num_threads(4); C, H, O = calls(), hives(), others()
+torch.set_num_threads(4)
+if __name__ == '__main__': C, H, O = calls(), hives(), others()
 def nets(k): n = Net(); n.load_state_dict(torch.load(f'data/f_{k}.pt', weights_only=True)); return n.eval()
-M = {k: nets(k) for k in range(5)}; STEP = 6 * SR                     # 10 s windows every 6 s, keep the middle
+M = {k: nets(k) for k in range(5)} if __name__ == '__main__' else {}; STEP = 6 * SR                     # 10 s windows every 6 s, keep the middle
 def windows(x):
     if len(x) < N: x = np.r_[x, np.zeros(N - len(x), np.float32)]
     s = list(range(0, len(x) - N + 1, STEP)); return s, np.stack([norm(spec(x[i:i + N])[:T]) for i in s]).astype(np.float32)

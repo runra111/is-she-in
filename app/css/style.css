@@ -18,7 +18,7 @@ button,select,input{font:inherit;color:inherit}
 .big i{width:13px;height:13px;border-radius:50%;background:#ff6a4d}.big.on i{border-radius:2px}.big:hover{background:#214137}.big.quiet{background:transparent;color:var(--ink)}.big.quiet:hover{background:var(--paint2)}
 .pick{display:grid;gap:4px;font-size:16px;color:var(--soft);margin-top:4px}.pick select{width:100%;min-height:46px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:var(--ink);font-size:18px;cursor:pointer;border-radius:0}
 .pick option{background:var(--white)}
-.comb{grid-column:1/-1;position:relative;height:clamp(300px,45vh,470px);margin:4px calc(var(--pad)*-1) 0}
+.comb{grid-column:1/-1;position:relative;height:clamp(300px,51vh,560px);margin:4px calc(var(--pad)*-1) 0}
 .comb canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;touch-action:pan-y}
 .comb.over::after{content:"";position:absolute;inset:8px var(--pad);border:3px dashed var(--ink);border-radius:8px}
 .drop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--white);padding:12px 20px;border-radius:6px;font-weight:600}

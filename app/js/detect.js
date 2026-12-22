@@ -27,7 +27,11 @@ export function calls(P, th, gap = 8) {
     if (v < th) continue;
     if (e && e.k === k && i - e.b <= gap) { e.b = i; e.score = Math.max(e.score, v); } else { e = { k, a: i, b: i, score: v }; out.push(e); }
   }
-  return out.map(e => ({ kind: e.k ? 'quack' : 'toot', from: Math.max(0, at(e.a) - .24), to: at(e.b) + .24, score: e.score }));
+  for (const e of out) {                                                   // the edges of a call reach as far as half the threshold
+    while (e.a > 0 && P[(e.a - 1) * 2 + e.k] > th / 2 && !out.some(o => o !== e && o.b === e.a - 1)) e.a--;
+    while (e.b < L - 1 && P[(e.b + 1) * 2 + e.k] > th / 2 && !out.some(o => o !== e && o.a === e.b + 1)) e.b++;
+  }
+  return out.map(e => ({ kind: e.k ? 'quack' : 'toot', from: Math.max(0, at(e.a) - .12), to: at(e.b) + .12, score: e.score }));
 }
 /** pitch of the call: the fundamental whose harmonics carry most energy above the background */
 export function pitch(S, from, to) {

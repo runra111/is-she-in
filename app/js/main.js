@@ -27,9 +27,9 @@ function cells(R, t0) {
   for (let x = 0; x < S.cols; x++) for (let y = 0; y < ROWS; y++) {
     const b0 = Math.floor(y * NB / ROWS), b1 = Math.max(b0 + 1, Math.floor((y + 1) * NB / ROWS)); let v = 0;
     for (let b = b0; b < b1; b++) { let s = 0, m = 0; for (let j = 0; j < k; j++) { const f = f0 + Math.round(x * k) + j - c; if (f >= 0 && f < T && c + f < nf) { s += X[f * NB + b]; m++; } } if (m) v = Math.max(v, s / m); }
-    const i = y * S.cols + x, t = t0 + (x + .5) * COL; lv[i] = Math.max(0, Math.min(1, v / 2.1));
+    const i = y * S.cols + x, t = t0 + (x + .5) * COL; lv[i] = Math.max(0, Math.min(1, v / 1.9));
     const call = R.found?.find(e => t >= e.from && t <= e.to);
-    if (call && v > .75) { let w = 1; if (S.why && S.why.call === call) w = weight(t, bandHz((b0 + b1 - 1) / 2)); if (w > .12) { cap[i] = Math.min(1, .35 + w * .65); kind[i] = call.kind === 'toot' ? 1 : 2; } }
+    if (call && v > .95) { let w = 1; if (S.why && S.why.call === call) w = weight(t, bandHz((b0 + b1 - 1) / 2)); if (w > .12) { cap[i] = Math.min(1, .35 + w * .65); kind[i] = call.kind === 'toot' ? 1 : 2; } }
   }
   return { lv, cap, kind };
 }
@@ -114,7 +114,7 @@ $('play').onclick = () => { if (!S.res) return; if (player.playing) { player.sto
 $('seek').oninput = e => { const p = player.playing; player.stop(); player.pos = +e.target.value; if (p) play(); else tick(); };
 $('cut').onchange = e => { player.cut = e.target.checked; if (player.playing) play(player.time); };
 $('comb').onclick = e => { if (!S.res || S.live || !comb) return; const h = comb.pick(e); if (!h) return; const t = Math.min(S.res.dur - .05, Math.max(0, (S.page * S.cols + h.col) * COL)); play(t); };
-addEventListener('resize', layout);
+addEventListener('resize', layout); new ResizeObserver(() => { if (S.res) strip(); }).observe($('strip'));
 document.addEventListener('visibilitychange', () => { if (document.hidden && player.playing) { player.stop(); tick(); } });
 
 /* ---------- start ---------- */
