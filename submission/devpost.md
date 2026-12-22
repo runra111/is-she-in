@@ -4,6 +4,8 @@
 
 **Event:** SLAY HACKS 2026
 
+**Links:** live page https://runra111.github.io/is-she-in/, repository https://github.com/runra111/is-she-in
+
 ## Inspiration
 
 A beekeeper who wants to know whether a colony has its queen has to open the hive and look for one bee among thousands. In the days after a swarm that search can do harm: opening the hive can disturb the way the colony keeps rival young queens apart (Ramsey et al. 2020).
@@ -23,7 +25,7 @@ Recordings stay on the device. After the first visit the page works offline.
 
 ## How we built it
 
-**The hum test that failed.** Two standard classifiers were trained to tell queenright from queenless hum on 183 recordings from 16 hives. With pieces of the same recordings in training and test, they scored 1.00 AUROC, where 1.0 is perfect. On hives they had not met they scored 0.49, which is guessing. Logs of 92 other colonies gave 0.66 at best. The page shows this chart.
+**The hum test that failed.** Two standard classifiers were trained to tell queenright from queenless hum on 183 recordings from 16 hives. With pieces of the same recordings in training and test, they scored 1.00 AUROC, where 1.0 is perfect. On hives they had not met they scored 0.49, which is guessing. Logs of 92 other colonies gave 0.66 at best. The page shows this chart. A much larger study of 3,285 hives reports 0.81 on unseen hives and 0.63 on unseen apiaries (Abdollahi et al. 2026), so the hum may carry some signal, but these open data were not enough to rely on it.
 
 **The call detector.** A compact convolutional network (71,148 parameters) was trained from scratch in PyTorch. It learned from 44 clips, 36 toots and 8 quacks, that an openly licensed research dataset collected from 13 online videos. The clips were mixed into real hive sound at varied loudness, together with speech, street noise and synthetic engines and horns.
 

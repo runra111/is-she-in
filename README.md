@@ -1,5 +1,7 @@
 # Is She In?
 
+**Live page:** https://runra111.github.io/is-she-in/
+
 Listen to a beehive for its queen. Record the hive with a phone or open a file, and the page looks for the calls young queens make. It shows where they are, lets you hear them, and says "Cannot tell" when there is no evidence.
 
 ![The app with a tooting queen](submission/shots/1-toot.png)
@@ -8,7 +10,7 @@ Listen to a beehive for its queen. Record the hive with a phone or open a file, 
 
 A beekeeper who wants to know whether a colony has its queen opens the hive and searches. In the days after a swarm that has a cost: opening the hive can disturb the way the colony keeps rival young queens apart ([Ramsey et al. 2020](https://doi.org/10.1038/s41598-020-66115-5)).
 
-Several tools and papers say a missing queen can be heard in the ordinary hum. That was tested first, on open data, and it did not hold on hives the model had not met (see [Evaluation](#evaluation)). So this project uses a signal that does carry over: **queen piping**. A free young queen *toots*, and queens still sealed in their cells *quack*. Either one is direct evidence of a living queen.
+Several tools and papers say a missing queen can be heard in the ordinary hum. That was tested first, on open data, and it did not hold on hives the model had not met (see [Evaluation](#evaluation)). A much larger study with 3,285 hives does better, AUROC 0.81 on unseen hives but 0.63 on unseen apiaries ([Abdollahi et al. 2026](https://arxiv.org/abs/2609.37845)), so the hum may carry some signal that 16 hives are too few to show. So this project uses a signal that does carry over: **queen piping**. A free young queen *toots*, and queens still sealed in their cells *quack*. Either one is direct evidence of a living queen.
 
 It is meant for hobby and small-scale beekeepers, in the weeks around swarming.
 
