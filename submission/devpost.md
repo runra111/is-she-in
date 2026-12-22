@@ -4,7 +4,7 @@
 
 **Event:** SLAY HACKS 2026
 
-**Links:** live page https://runra111.github.io/is-she-in/, repository https://github.com/runra111/is-she-in
+**Links:** live page https://runra111.github.io/is-she-in/, repository https://github.com/runra111/is-she-in, video https://youtu.be/LD6-bGWMQA4
 
 ## Inspiration
 
