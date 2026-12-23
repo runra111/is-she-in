@@ -4,7 +4,7 @@
 
 **Event:** SLAY HACKS 2026
 
-**Links:** live page https://runra111.github.io/is-she-in/, repository https://github.com/runra111/is-she-in, video https://youtu.be/LD6-bGWMQA4
+**Links:** live page https://runra111.github.io/is-she-in/, repository https://github.com/runra111/is-she-in, video https://youtu.be/c_kUOaqwImk
 
 ## Inspiration
 
@@ -80,7 +80,7 @@ JavaScript, Web Audio API, Web Workers, three.js, WebGL, service worker, Python,
 ## Disclosures
 
 - **AI tools:** the code, training scripts, texts and video script were written with Claude Code (Anthropic) under the entrant's direction. The app itself calls no AI service.
-- **Video:** the narration is the offline Windows voice "Microsoft Zira". The screen recording shows the real app. The bee sound is the Gerard Allan recording.
+- **Video:** the narration was generated with ElevenLabs (elevenlabs.io). The screen recording shows the real app. The bee sound is the Gerard Allan recording.
 - **Data:** Beehive piping dataset (Zenodo 5106361), To bee or not to bee (Zenodo 1321278), UrBAN (doi:10.20383/103.0972), MSPB 2.0 (Zenodo 21499431), DEMAND (Zenodo 1227121) and LibriSpeech (OpenSLR 31), all CC BY 4.0. The tooting example is by Gerard Allan, Wikimedia Commons, CC BY-SA 4.0.
 - **Libraries and font:** three.js (MIT), Familjen Grotesk (SIL OFL 1.1).
 - **Comparable work:** Fourer and Orlowska (2022) built the call dataset and a research detector. Bee Health Guru is a phone app that reports several hive conditions from sound. The search for this entry found no other browser tool that detects queen calls, but it was not exhaustive.
